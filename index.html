@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLOVO EG - Todo en un solo lugar</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f6f8;
+      color: #202124;
+    }
+
+    header {
+      background: #ffd500;
+      padding: 22px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    header p {
+      margin-top: 7px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background: #202124;
+    }
+
+    nav button {
+      background: transparent;
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .search {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      margin: 15px 0;
+      font-size: 16px;
+    }
+
+    .welcome {
+      background: white;
+      padding: 24px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+    }
+
+    .welcome h2 {
+      margin-bottom: 10px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .category {
+      background: white;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 18px 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .category:hover {
+      border-color: #ffd500;
+    }
+
+    .category span {
+      display: block;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section h2 {
+      margin-bottom: 15px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 8px #0000000d;
+    }
+
+    .card .picture {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #666;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .action {
+      background: #ffd500;
+      color: #202124;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 15px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 3px;
+    }
+
+    .action:hover {
+      background: #edc400;
+    }
+
+    .panel {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .item {
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #202124;
+      color: white;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 500px) {
+      header h1 {
+        font-size: 24px;
+      }
+
+      main {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>GLOVO EG</h1>
+  <p>Todo lo que necesitas, en un solo lugar.</p>
+  <p>Compras · Servicios · Comida · Mucho más</p>
+</header>
+
+<nav>
+  <button onclick="showPage('inicio')">Inicio</button>
+  <button onclick="showPage('catalogo')">Explorar</button>
+  <button onclick="showPage('favoritos')">Favoritos</button>
+  <button onclick="showPage('carrito')">Carrito</button>
+  <button onclick="showPage('pedidos')">Pedidos</button>
+  <button onclick="showPage('perfil')">Mi perfil</button>
+</nav>
+
+<main>
+
+  <!-- INICIO -->
+  <section id="inicio">
+
+    <div class="welcome">
+      <h2>¡Bienvenido a GLOVO EG!</h2>
+      <p>Descubre productos, comercios y servicios desde una sola plataforma.</p>
+    </div>
+
+    <input
+      class="search"
+      id="search"
+      type="text"
+      placeholder="¿Qué estás buscando?"
+      oninput="renderProducts()"
+    >
+
+    <h2>Explora nuestras categorías</h2>
+
+    <div class="categories">
+      <button class="category" onclick="filterCategory('Comida')">
+        <span>🍔</span>Comida
+      </button>
+
+      <button class="category" onclick="filterCategory('Tiendas')">
+        <span>🛍️</span>Tiendas
+      </button>
+
+      <button class="category" onclick="filterCategory('Tecnología')">
+        <span>📱</span>Tecnología
+      </button>
+
+      <button class="category" onclick="filterCategory('Moda')">
+        <span>👕</span>Moda
+      </button>
+
+      <button class="category" onclick="filterCategory('Servicios')">
+        <span>🛠️</span>Servicios
+      </button>
+
+      <button class="category" onclick="filterCategory('Hogar')">
+        <span>🏠</span>Hogar
+      </button>
+
+      <button class="category" onclick="filterCategory('Belleza')">
+        <span>💄</span>Belleza
+      </button>
+
+      <button class="category" onclick="filterCategory('Deportes')">
+        <span>⚽</span>Deportes
+      </button>
+    </div>
+
+    <div class="section">
+      <h2>Descubre lo que tenemos</h2>
+      <div class="products" id="homeProducts"></div>
+    </div>
+
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section id="catalogo" class="hidden">
+    <h2>Explorar productos y servicios</h2>
+
+    <input
+      class="search"
+      id="catalogSearch"
+      placeholder="Buscar en GLOVO EG..."
+      oninput="renderProducts()"
+    >
+
+    <button class="action" onclick="filterCategory('Todas')">
+      Todas las categorías
+    </button>
+
+    <div class="products" id="catalogProducts"></div>
+  </section>
+
+  <!-- FAVORITOS -->
+  <section id="favoritos" class="hidden">
+    <h2>Mis favoritos</h2>
+    <div class="products" id="favoriteProducts"></div>
+  </section>
+
+  <!-- CARRITO -->
+  <section id="carrito" class="hidden">
+    <h2>Mi carrito</h2>
+    <div class="panel" id="cartItems"></div>
+    <button class="action" onclick="placeOrder()">
+      Confirmar pedido de prueba
+    </button>
+  </section>
+
+  <!-- PEDIDOS -->
+  <section id="pedidos" class="hidden">
+    <h2>Mis pedidos</h2>
+    <div class="panel" id="orderItems">
+      Todavía no tienes pedidos.
+    </div>
+    <div class="panel">
+      <h3>Seguimiento</h3>
+      <p id="tracking">Aquí aparecerá el estado de tus pedidos.</p>
+    </div>
+    <div class="panel">
+      <h3>Código de recogida</h3>
+      <p id="pickup">Aún no tienes ningún código.</p>
+    </div>
+  </section>
+
+  <!-- PERFIL -->
+  <section id="perfil" class="hidden">
+    <h2>Mi perfil</h2>
+    <div class="panel">
+      <p>Nombre: Usuario de prueba</p>
+      <p>Cuenta: Demostración</p>
+      <p>Dirección: No configurada</p>
+      <p>Preferencias: No configuradas</p>
+      <p>Seguridad: Pendiente de conectar el sistema de cuentas.</p>
+    </div>
+  </section>
+
+  <!-- AYUDA -->
+  <section class="panel">
+    <h2>¿Necesitas ayuda?</h2>
+    <p>GLOVO EG está diseñado para ayudarte a encontrar lo que necesitas.</p>
+    <button class="action" onclick="helpUser()">
+      Centro de ayuda
+    </button>
+    <p id="helpMessage"></p>
+  </section>
+
+</main>
+
+<footer>
+  <h2>GLOVO EG</h2>
+  <p>Tu mundo, en una sola plataforma.</p>
+  <p>Una nueva forma de encontrar lo que necesitas.</p>
+</footer>
+
+<script>
+
+  // PRODUCTOS Y SERVICIOS DE DEMOSTRACIÓN
+
+  const products = [
+    {
+      id: 1,
+      name: "Hamburguesa",
+      category: "Comida",
+      icon: "🍔",
+      price: 5
+    },
+    {
+      id: 2,
+      name: "Pizza",
+      category: "Comida",
+      icon: "🍕",
+      price: 8
+    },
+    {
+      id: 3,
+      name: "Ropa",
+      category: "Moda",
+      icon: "👕",
+      price: 15
+    },
+    {
+      id: 4,
+      name: "Teléfono",
+      category: "Tecnología",
+      icon: "📱",
+      price: 100
+    },
+    {
+      id: 5,
+      name: "Productos para el hogar",
+      category: "Hogar",
+      icon: "🏠",
+      price: 20
+    },
+    {
+      id: 6,
+      name: "Servicio de limpieza",
+      category: "Servicios",
+      icon: "🧹",
+      price: 10
+    },
+    {
+      id: 7,
+      name: "Productos de belleza",
+      category: "Belleza",
+      icon: "💄",
+      price: 12
+    },
+    {
+      id: 8,
+      name: "Material deportivo",
+      category: "Deportes",
+      icon: "⚽",
+      price: 18
+    },
+    {
+      id: 9,
+      name: "Accesorios",
+      category: "Tiendas",
+      icon: "🛍️",
+      price: 9
+    }
+  ];
+
+  let cart = [];
+  let favorites = [];
+  let orders = [];
+  let selectedCategory = "Todas";
+
+  // CAMBIAR DE PÁGINA
+
+  function showPage(page) {
+    document.querySelectorAll("main > section").forEach(section => {
+      section.classList.add("hidden");
+    });
+
+    document.getElementById(page).classList.remove("hidden");
+
+    renderProducts();
+    renderCart();
+    renderFavorites();
+  }
+
+  // BUSCAR Y MOSTRAR PRODUCTOS
+
+  function renderProducts() {
+
+    const searchHome =
+      document.getElementById("search")?.value || "";
+
+    const searchCatalog =
+      document.getElementById("catalogSearch")?.value || "";
+
+    const searchText =
+      (searchHome || searchCatalog).toLowerCase();
+
+    const filtered = products.filter(product => {
+      const matchesCategory =
+        selectedCategory === "Todas" ||
+        product.category === selectedCategory;
+
+      const matchesSearch =
+        product.name.toLowerCase().includes(searchText) ||
+        product.category.toLowerCase().includes(searchText);
+
+      return matchesCategory && matchesSearch;
+    });
+
+    const html = filtered.map(product => `
+      <article class="card">
+        <div class="picture">${product.icon}</div>
+        <h3>${product.name}</h3>
+        <p>${product.category}</p>
+        <div class="price">${product.price} USD (precio de ejemplo)</div>
+
+        <button class="action"
+          onclick="addToCart(${product.id})">
+          Añadir
+        </button>
+
+        <button class="action"
+          onclick="toggleFavorite(${product.id})">
+          ♡ Favorito
+        </button>
+      </article>
+    `).join("");
+
+    document.getElementById("homeProducts").innerHTML = html;
+    document.getElementById("catalogProducts").innerHTML = html;
+  }
+
+  // FILTRAR CATEGORÍAS
+
+  function filterCategory(category) {
+    selectedCategory = category;
+    showPage("catalogo");
+  }
+
+  // AÑADIR AL CARRITO
+
+  function addToCart(id) {
+    const product = products.find(item => item.id === id);
+
+    cart.push(product);
+
+    renderCart();
+
+    alert("Producto añadido al carrito.");
+  }
+
+  // MOSTRAR CARRITO
+
+  function renderCart() {
+    const container = document.getElementById("cartItems");
+
+    if (!container) return;
+
+    if (cart.length === 0) {
+      container.innerHTML = "Tu carrito está vacío.";
+      return;
+    }
+
+    const total = cart.reduce(
+      (sum, item) => sum + item.price, 0
+    );
+
+    container.innerHTML = `
+      ${cart.map((item, index) => `
+        <div class="item">
+          ${item.icon} ${item.name} - ${item.price} USD
+          <button class="action"
+            onclick="removeFromCart(${index})">
+            Quitar
+          </button>
+        </div>
+      `).join("")}
+
+      <h3>Total de ejemplo: ${total} USD</h3>
+    `;
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    renderCart();
+  }
+
+  // FAVORITOS
+
+  function toggleFavorite(id) {
+    if (favorites.includes(id)) {
+      favorites = favorites.filter(item => item !== id);
+    } else {
+      favorites.push(id);
+    }
+
+    renderFavorites();
+  }
+
+  function renderFavorites() {
+    const container =
+      document.getElementById("favoriteProducts");
+
+    if (!container) return;
+
+    const saved = products.filter(item =>
+      favorites.includes(item.id)
+    );
+
+    container.innerHTML = saved.map(product => `
+      <article class="card">
+        <div class="picture">${product.icon}</div>
+        <h3>${product.name}</h3>
+        <p>${product.category}</p>
+        <button class="action"
+          onclick="addToCart(${product.id})">
+          Añadir al carrito
+        </button>
+      </article>
+    `).join("") || "Todavía no tienes favoritos.";
+  }
+
+  // CREAR PEDIDO DE DEMOSTRACIÓN
+
+  function placeOrder() {
+    if (cart.length === 0) {
+      alert("Primero añade algo al carrito.");
+      return;
+    }
+
+    const order = {
+      number: orders.length + 1,
+      items: [...cart],
+      status: "Pedido de prueba registrado",
+      pickupCode: "GE-" + Math.floor(1000 + Math.random() * 9000)
+    };
+
+    orders.push(order);
+    cart = [];
+
+    renderCart();
+
+    document.getElementById("orderItems").innerHTML =
+      orders.map(order => `
+        <div class="item">
+          <h3>Pedido número ${order.number}</h3>
+          <p>${order.status}</p>
+        </div>
+      `).join("");
+
+    document.getElementById("tracking").textContent =
+      "Pedido de prueba registrado. Sin seguimiento real.";
+
+    document.getElementById("pickup").textContent =
+      "Código de demostración: " + order.pickupCode;
+
+    alert("Pedido de demostración creado.");
+    showPage("pedidos");
+  }
+
+  // CENTRO DE AYUDA
+
+  function helpUser() {
+    document.getElementById("helpMessage").textContent =
+      "Bienvenido al centro de ayuda de GLOVO EG. " +
+      "Aquí podrás encontrar información y asistencia.";
+  }
+
+  // INICIAR LA APLICACIÓN
+
+  renderProducts();
+  renderCart();
+  renderFavorites();
+
+</script>
+
+</body>
+</html>
