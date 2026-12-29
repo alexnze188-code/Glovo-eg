@@ -1,5 +1,8 @@
 
-/* GLOVO EG - Diseño principal */
+/:root {
+    --verde: #159447;
+    --amarillo: #F5D928;
+}* GLOVO EG - Diseño principal */
 
 * {
     margin: 0;
@@ -19,9 +22,8 @@ header {
     text-align: center;
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
-
 header h1 {
-    color: #ff6b35;
+    color: #159447;
     font-size: 30px;
     font-weight: bold;
 }
